@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<h2>This index html</h2>
+	<a href ="default.html">Default Home</a>
+	<h3>Another simple content</h3>
+	<a href = "FirstServlet" >Call Servlet</a>
+</body>
+</html>

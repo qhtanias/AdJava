@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<h2>This index html</h2>
+	<a href ="default.html">Default Home</a>
+	<h3>Another simple content</h3>
+	<a href = "FirstServlet" >Call Servlet</a>
+	<h3>Calling servlet through POST request</h3>
+	<from action = "FirstServlet" method = "POST">
+	Enter a text <input type = "text" name = "t1">
+	<input type = "submit" value = "Send">
+	</from>
+	
+	<h3>Calling servlet through POST request</h3>
+	<from action = "FirstServlet" method = "POST">
+	Enter a text <input type = "text" name = "t1">
+	<input type = "submit" value = "Send">
+	</from>
+</body>
+</html>

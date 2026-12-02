@@ -1,0 +1,43 @@
+package com;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletConfig;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class LifeCycleMethods extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    private int a = 1;
+    private int b = 1;
+
+    public void init(ServletConfig config) throws ServletException {
+        a++;
+        System.out.println("init() method is called");
+    }
+
+    /**
+     * @see Servlet#destroy()
+     */
+    public void destroy() {
+        a = 0;
+        b = 0;
+        System.out.println("destory() method is called");
+    }
+
+    /**
+     * @see HttpServlet#service(HttpServletRequest request, HttpServletResponse response)
+     */
+    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        b++;
+        System.out.println("service() methods is called");
+        PrintWriter printWriter = response.getWriter();
+        printWriter.print("<html><body>");
+        printWriter.print("<h3>a = "+a+", b = "+b+"</h3>");
+        printWriter.print("</body></html>");
+    }
+}
