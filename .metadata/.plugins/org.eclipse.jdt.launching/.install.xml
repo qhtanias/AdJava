@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <dirs>
-    <entry loc="C:\Users\VRTX\Documents\Web_Developer\back-end expert\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.3.v20220515-1416\jre" stamp="1796366357298"/>
-    <entry loc="C:\Users\VRTX\Documents\Web_Developer\back-end expert\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.3.v20220515-1416" stamp="1796366360228"/>
+    <entry loc="C:\Program Files\Java\jre1.8.0_513" stamp="1795364334228"/>
+    <entry loc="C:\Program Files\Java\jdk1.8.0_181" stamp="1792331285565"/>
+    <entry loc="C:\Program Files\Eclipse Adoptium\jdk-27.0.1.10004-hotspot" stamp="1796380762787"/>
 </dirs>
