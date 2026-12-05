@@ -22,10 +22,10 @@ public class FirstServlet extends HttpServlet {
         // If you are forwarding, you technically don't need PrintWriter here.
         // But if you are printing something before the forward, you need the import.
         PrintWriter out = response.getWriter(); 
-        out.println("<h3>First Servlet Starts</h3>");
-
+        out.println("<html><body><h3>First Servlet Starts</h3></body></html>");
+        
         // Forward to SecondServlet
-        RequestDispatcher rd = request.getRequestDispatcher("/SecondServlet");
+        RequestDispatcher rd = request.getRequestDispatcher("SecondServlet");
         rd.forward(request, response);
 
         System.out.println("First Servlet ends");
