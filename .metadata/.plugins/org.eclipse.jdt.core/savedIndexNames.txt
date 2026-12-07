@@ -18,7 +18,6 @@ INDEX VERSION 1.134+C:\Users\VRTX\AdJava\.metadata\.plugins\org.eclipse.jdt.core
 1923783298.index
 2961741815.index
 976582088.index
-887272311.index
 4162579149.index
 314278135.index
 2961751641.index
