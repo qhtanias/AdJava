@@ -162,7 +162,7 @@
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
 
-      <Context docBase="my-first-web-app" path="/my-first-web-app" reloadable="true" source="org.eclipse.jst.jee.server:my-first-web-app"/><Context docBase="my-third-web-app" path="/my-third-web-app" reloadable="true" source="org.eclipse.jst.jee.server:my-third-web-app"/></Host>
+      <Context docBase="my-first-web-app" path="/my-first-web-app" reloadable="true" source="org.eclipse.jst.jee.server:my-first-web-app"/><Context docBase="my-third-web-app" path="/my-third-web-app" reloadable="true" source="org.eclipse.jst.jee.server:my-third-web-app"/><Context docBase="my-fourth-web-app" path="/my-fourth-web-app" reloadable="true" source="org.eclipse.jst.jee.server:my-fourth-web-app"/></Host>
     </Engine>
   </Service>
 </Server>
