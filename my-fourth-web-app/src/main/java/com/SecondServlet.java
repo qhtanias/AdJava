@@ -28,35 +28,17 @@ public class SecondServlet extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// 1. Get parameters from the request
-		String name = request.getParameter("t1");
-		
-		// Note: You are referencing 'address' but never retrieving it from the request.
-		// You likely need to uncomment the line below if you have a parameter named "t2".
-		// String address = request.getParameter("t2"); 
-		String address = "N/A"; // Placeholder so the code compiles
-
-		// 2. Set the content type (Good practice, though not strictly required if just printing raw text)
-		response.setContentType("text/html");
-
-		PrintWriter out = response.getWriter();
-		
-		// 3. Fix the HTML structure. 
-		// You cannot open and close <body></body> multiple times like you had originally.
-		out.println("<html><body>");
-		out.println("<p>Your Name is: " + name + "</p>");
-		
-		// Fixed the broken "<><>" HTML tag and removed the trailing comma for cleaner output
-		out.println("<p>Your Name is: " + name + "</p>"); 
-		out.println("<p>Address is: " + address + "</p>");
-		out.println("</body></html>");
-
-		// 4. Include the second.html file.
-		// WARNING: Including a full HTML file here will result in nested <html> and <body> tags.
-		// If second.html is a fragment (just a div or text), this is fine.
-		// If it is a full page, consider using rd.forward() instead of rd.include(), 
-		// or remove the HTML tags you printed above.
-		RequestDispatcher rd = request.getRequestDispatcher("second.html");
-		rd.include(request, response);
+		protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	    // name wouldn't have any value as its read from request
+	    String name = request.getParameter("t1");
+	    String address = request.getParameter("t2");
+	    Cookie[] cookies = request.getCookies();
+	    PrintWriter out = response.getWriter();
+	    out.println("<html><body>Your Name is: "+name+", ");
+	    for(int i = 0; i < cookies.length; i++) {
+	        out.print("Cookie value at "+i+": "+cookies[i].getValue());
+	    }
+	    out.println("Address is: "+address+"</body></html>");
+	}
 	}
 }

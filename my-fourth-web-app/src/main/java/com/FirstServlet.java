@@ -35,25 +35,26 @@ public class FirstServlet extends HttpServlet {
      * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
      */
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // 1. Set content type (Good practice)
-        response.setContentType("text/html");
-
-        // 2. Retrieve the parameter
+        response.setContentType("text/html"); // Good practice to set content type
         String name = request.getParameter("t1");
-        
-        // 3. Get the PrintWriter
         PrintWriter out = response.getWriter();
         
-        // 4. Print the HTML. (Note: Because you are including another file below, 
-        // you might want to keep this HTML open, or close it here depending on what second.html contains)
-        out.println("<html><body>");
-        out.println("<p>Your Name is: " + name + "</p>");
+        out.println("<html><body>Your Name is: " + name + "<br>");
         
-        // 5. Include the second.html file
-//        RequestDispatcher rd = request.getRequestDispatcher("second.html");
-//        rd.include(request, response);
+        RequestDispatcher rd = request.getRequestDispatcher("second.html");
+        rd.include(request, response);
         
-        // 6. Close the HTML tags AFTER the include
-        out.println("</body></html>");
+        // hidden form field
+        out.println("<form action='SecondServlet' method='POST'>");
+        out.println("Address: <input type='text' name='t2'>");
+        
+        // --- FIXED LINE BELOW ---
+        out.println("<input type='hidden' name='t1' value='" + name + "'>");
+        
+        out.println("<input type='submit' value='submit'>");
+        out.println("</form></body></html>");
+    }
+    }
+
     }
 }
