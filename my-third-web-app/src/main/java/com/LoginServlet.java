@@ -15,32 +15,26 @@ import javax.servlet.http.HttpServletResponse;
  */
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
-	}
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.getWriter().append("Served at: ").append(request.getContextPath());
+    }
 
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String user = request.getParameter("user");
-		String user = request.getParameter("pass");
-		if(user.equals(pass)) {
-			RequestDispatcher rd = request.getRequestDispatcher("SuccessServlet");
-			rd.forward(request, response);
-			
-		} else {
-			RequestDispatcher rd = request.getRequestDispatcher("login.html");
-			PrintWriter out = response.getWriter();
-			out.print("<html><body><p style = 'color:red'>Invalid credentials</p></body></html>");
-			rd.include(request, response);
-		}
-	}
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String user = request.getParameter("user");
+        String pass = request.getParameter("pass");
 
+        if (user != null && user.equals(pass)) {
+            RequestDispatcher rd = request.getRequestDispatcher("SuccessServlet");
+            rd.forward(request, response);
+        } else {
+            PrintWriter out = response.getWriter();
+            out.print("<html><body><p style='color:red'>Invalid credentials</p></body></html>");
+            RequestDispatcher rd = request.getRequestDispatcher("login.html");
+            rd.include(request, response);
+        }
+    }
 }
