@@ -31,14 +31,21 @@ public class FirstServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // name wouldn't have any value as its read from request
         String name = request.getParameter("t1");
+        String address = request.getParameter("t2");
+        //Cookie[] cookies = request.getCookies();
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>Your Name is: "+name+", ");
+        /*
+         * for(int i = 0; i < cookies.length; i++) {
+         * out.print("Cookie value at "+i+": "+cookies[i].getValue()+"<br/>"); }
+         */
         HttpSession session = request.getSession();
-        session.setAttribute("k1", name);
-
-        // Forward to SecondServlet (do NOT write to response before forwarding)
-        RequestDispatcher rd = request.getRequestDispatcher("/SecondServlet");
-        rd.forward(request, response);
+        out.println("<p>Name from session: "+session.getAttribute("k1")+"</p>");
+        out.print("<p>Session id: "+session.getId()+"</p>");
+        out.print("<p>Session is new: "+session.isNew()+"</p>");
+        out.println("Address is: "+address+"</body></html>");
+        session.invalidate();
     }
-}
